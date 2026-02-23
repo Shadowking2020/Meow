@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Izma ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#140b18,#1f0f25,#140b18);
+background-size:400% 400%;
+animation:bgMove 15s ease infinite;
+color:#f8eaf3;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.container{
+width:92%;
+max-width:420px;
+text-align:center;
+position:relative;
+}
+
+.hidden{display:none}
+
+svg{
+width:200px;
+margin:auto;
+display:block;
+}
+
+path{
+stroke:#ff4da6;
+stroke-width:5;
+fill:none;
+stroke-linecap:round;
+stroke-linejoin:round;
+stroke-dasharray:1000;
+stroke-dashoffset:1000;
+animation:draw 4s ease forwards;
+}
+
+@keyframes draw{
+to{stroke-dashoffset:0}
+}
+
+.title{
+font-family:'Great Vibes',cursive;
+font-size:70px;
+margin-top:10px;
+font-weight:700;
+}
+
+button{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:#ff4da6;
+color:white;
+font-weight:600;
+margin:12px;
+cursor:pointer;
+box-shadow:0 0 25px #ff4da6;
+transition:.3s;
+animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 45px #ff4da6;
+}
+
+.popup{
+position:fixed;
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#1f0f25;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 40px #ff4da6;
+font-weight:600;
+animation:fadeIn .5s forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translate(-50%,-60%)}
+to{opacity:1;transform:translate(-50%,-50%)}
+}
+
+.float-area{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.floating{
+position:absolute;
+color:#ff4da6;
+font-weight:600;
+animation:rise linear forwards;
+}
+
+@keyframes rise{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-120vh);opacity:0}
+}
+
+.modal{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:85%;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+border-radius:25px 25px 0 0;
+padding:20px;
+overflow-y:auto;
+transform:translateY(100%);
+transition:.6s;
+}
+
+.modal.show{transform:translateY(0)}
+
+.note{
+font-size:15px;
+font-weight:600;
+line-height:1.8;
+white-space:pre-line;
+}
+
+</style>
+</head>
+<body>
+
+<div class="float-area" id="floatArea"></div>
+
+<div class="container">
+
+<div id="intro">
+<svg viewBox="0 0 200 200">
+<path d="M100 180 
+C 20 120 20 60 100 95
+C 180 60 180 120 100 180 Z"/>
+</svg>
+<div class="title">I AM SORRY</div>
+</div>
+
+<div id="question" class="hidden">
+<h2>Hi IZMA<br>How are you</h2>
+<button onclick="goFinal()">A1</button>
+<button onclick="notGood()">Not Good</button>
+</div>
+
+<div id="sadFlow" class="hidden">
+<p style="font-weight:600">
+Huh what happened my dear  
+Are you okay  
+Have I done something wrong  
+Or are you still mad because of yesterday  
+
+I am really sorry Zimi  
+I zoned out and I should not have  
+I will not do that again
+</p>
+<button onclick="forgive()">I forgive you</button>
+</div>
+
+<div id="final" class="hidden">
+<button onclick="openNote()">Open</button>
+</div>
+
+</div>
+
+<div class="modal" id="noteModal">
+<div class="note" id="noteText"></div>
+<button onclick="closeNote()">Close</button>
+</div>
+
+<script>
+
+setTimeout(()=>{
+document.getElementById("intro").classList.add("hidden")
+document.getElementById("question").classList.remove("hidden")
+},5000)
+
+function notGood(){
+document.getElementById("question").classList.add("hidden")
+document.getElementById("sadFlow").classList.remove("hidden")
+}
+
+function forgive(){
+showPopup("Huraaaay I knew you would not get mad at me love you")
+setTimeout(goFinal,2000)
+}
+
+function goFinal(){
+document.getElementById("sadFlow").classList.add("hidden")
+document.getElementById("question").classList.add("hidden")
+startFloatingBurst()
+setTimeout(()=>{
+document.getElementById("final").classList.remove("hidden")
+},3000)
+}
+
+function showPopup(text){
+let pop=document.createElement("div")
+pop.className="popup"
+pop.innerText=text
+document.body.appendChild(pop)
+setTimeout(()=>pop.remove(),2000)
+}
+
+function startFloatingBurst(){
+let words=["❤️","I am sorry","Love you","Miss you","Izma"]
+for(let i=0;i<40;i++){
+let span=document.createElement("div")
+span.className="floating"
+span.style.left=Math.random()*100+"%"
+span.style.bottom="-20px"
+span.innerText=words[Math.floor(Math.random()*words.length)]
+span.style.animationDuration=(3+Math.random()*2)+"s"
+document.getElementById("floatArea").appendChild(span)
+setTimeout(()=>span.remove(),5000)
+}
+}
+
+function openNote(){
+document.getElementById("noteModal").classList.add("show")
+document.getElementById("noteText").innerText=
+`Hey Izma once again it is me Usman  
+
+I created this small little world for you  
+I am still learning so I could not add everything yet  
+But one day I will build something even better for you  
+
+I am really sorry for yesterday  
+I zoned out suddenly and I do not even know why  
+But you did not deserve that  
+
+I really do not want to ruin this friendship  
+You mean more to me than I sometimes show  
+
+I try to stay energetic with you  
+And reply on time  
+But I am not very talkative or someone who overshares a lot  
+
+Still I genuinely like talking to you  
+Listening to your day  
+Whatever happens in your life  
+Even the smallest things matter to me  
+
+I know no one is perfect  
+And I am not either  
+I overthink a lot  
+Sometimes about things that will not even change anything  
+It only gives pain to me  
+And that is why my mood sometimes gets low  
+
+I cannot promise perfection  
+But I will try  
+And that effort will always be real  
+
+Thank you for being here  
+
+Usman`
+}
+
+function closeNote(){
+document.getElementById("noteModal").classList.remove("show")
+}
+
+</script>
+
+</body>
+</html>
